@@ -3,30 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CBES Office - Madda Walabu University</title>
+    <title>Community-Based Education & Service Office | Madda Walabu University</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --primary: #0056b3;
-            --secondary: #28a745;
-            --accent: #ffc107;
-            --light: #f8f9fa;
-            --dark: #343a40;
-            --university-blue: #003366;
-            --university-green: #006400;
-        }
-        
+        /* Reset and Base Styles */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #003366;
+            --secondary-green: #006400;
+            --accent-gold: #D4AF37;
+            --light-bg: #f8f9fa;
+            --dark-text: #333333;
+            --white: #ffffff;
+            --light-gray: #e9ecef;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
         
         body {
             line-height: 1.6;
-            color: var(--dark);
-            background-color: #f5f7fa;
+            color: var(--dark-text);
+            background-color: var(--white);
         }
         
         .container {
@@ -36,11 +38,67 @@
             padding: 0 15px;
         }
         
-        /* Header & Navigation */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent-gold);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 20px auto 0;
+            color: #666;
+            font-size: 1.05rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: #b8941f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Header Styles */
         header {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
             top: 0;
             z-index: 1000;
         }
@@ -57,19 +115,22 @@
             align-items: center;
         }
         
-        .logo img {
-            height: 60px;
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
             margin-right: 15px;
         }
         
         .logo-text h1 {
             font-size: 1.5rem;
-            color: var(--university-blue);
+            color: var(--primary-blue);
+            line-height: 1.2;
         }
         
         .logo-text p {
-            font-size: 0.9rem;
-            color: var(--university-green);
+            font-size: 0.85rem;
+            color: var(--secondary-green);
+            font-weight: 500;
         }
         
         nav ul {
@@ -78,18 +139,19 @@
         }
         
         nav ul li {
-            margin-left: 25px;
+            margin-left: 30px;
         }
         
         nav ul li a {
             text-decoration: none;
-            color: var(--dark);
+            color: var(--dark-text);
             font-weight: 600;
+            font-size: 1rem;
             transition: color 0.3s;
         }
         
         nav ul li a:hover {
-            color: var(--primary);
+            color: var(--primary-blue);
         }
         
         .mobile-menu-btn {
@@ -97,82 +159,32 @@
             background: none;
             border: none;
             font-size: 1.5rem;
+            color: var(--primary-blue);
             cursor: pointer;
-            color: var(--primary);
         }
         
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 100, 0, 0.8)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3');
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 100, 0, 0.8)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
             background-size: cover;
             background-position: center;
-            color: white;
+            color: var(--white);
             text-align: center;
-            padding: 100px 0;
+            padding: 180px 0 100px;
+            margin-top: 80px;
         }
         
         .hero h2 {
             font-size: 2.8rem;
             margin-bottom: 20px;
+            line-height: 1.2;
         }
         
         .hero p {
             font-size: 1.2rem;
             max-width: 800px;
-            margin: 0 auto 30px;
-        }
-        
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--dark);
-            padding: 12px 30px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-        
-        .btn:hover {
-            background-color: #e0a800;
-            transform: translateY(-3px);
-        }
-        
-        /* Section Styling */
-        section {
-            padding: 80px 0;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-        }
-        
-        .section-title h2 {
-            font-size: 2.2rem;
-            color: var(--university-blue);
-            position: relative;
-            display: inline-block;
-            padding-bottom: 10px;
-        }
-        
-        .section-title h2:after {
-            content: '';
-            position: absolute;
-            width: 70px;
-            height: 3px;
-            background-color: var(--accent);
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        
-        .section-title p {
-            color: #666;
-            max-width: 700px;
-            margin: 15px auto 0;
+            margin: 0 auto 40px;
+            line-height: 1.7;
         }
         
         /* About Section */
@@ -186,11 +198,22 @@
             flex: 1;
         }
         
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+        
         .about-img {
             flex: 1;
             border-radius: 10px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: var(--shadow);
         }
         
         .about-img img {
@@ -199,33 +222,37 @@
             display: block;
         }
         
-        /* Programs & Services */
-        .programs-grid, .services-grid {
+        /* Programs Section */
+        .programs {
+            background-color: var(--light-bg);
+        }
+        
+        .programs-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
         
-        .program-card, .service-card {
-            background-color: white;
+        .program-card {
+            background-color: var(--white);
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-            transition: transform 0.3s;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
         }
         
-        .program-card:hover, .service-card:hover {
+        .program-card:hover {
             transform: translateY(-10px);
         }
         
         .card-icon {
-            background-color: var(--primary);
-            color: white;
-            height: 80px;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            height: 70px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2.5rem;
+            font-size: 2rem;
         }
         
         .card-content {
@@ -233,14 +260,34 @@
         }
         
         .card-content h3 {
-            color: var(--university-blue);
+            color: var(--primary-blue);
             margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
         }
         
         /* Stats Section */
         .stats {
-            background-color: var(--university-blue);
-            color: white;
+            background-color: var(--primary-blue);
+            color: var(--white);
         }
         
         .stats-container {
@@ -253,13 +300,46 @@
         .stat-item h3 {
             font-size: 2.5rem;
             margin-bottom: 10px;
-            color: var(--accent);
+            color: var(--accent-gold);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: var(--light-bg);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+        }
+        
+        .contact-details {
+            margin-top: 30px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-details i {
+            margin-right: 15px;
+            color: var(--primary-blue);
+            width: 20px;
         }
         
         /* Footer */
         footer {
-            background-color: var(--dark);
-            color: white;
+            background-color: var(--primary-blue);
+            color: var(--white);
             padding: 60px 0 20px;
         }
         
@@ -271,7 +351,7 @@
         }
         
         .footer-column h3 {
-            color: var(--accent);
+            color: var(--accent-gold);
             margin-bottom: 20px;
             font-size: 1.3rem;
         }
@@ -281,7 +361,7 @@
         }
         
         .footer-column ul li {
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
         
         .footer-column ul li a {
@@ -291,7 +371,7 @@
         }
         
         .footer-column ul li a:hover {
-            color: var(--accent);
+            color: var(--accent-gold);
         }
         
         .social-icons {
@@ -306,21 +386,21 @@
             justify-content: center;
             width: 40px;
             height: 40px;
-            background-color: rgba(255,255,255,0.1);
+            background-color: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
-            color: white;
+            color: var(--white);
             transition: all 0.3s;
         }
         
         .social-icons a:hover {
-            background-color: var(--accent);
-            color: var(--dark);
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
         }
         
         .copyright {
             text-align: center;
             padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             font-size: 0.9rem;
             color: #aaa;
         }
@@ -332,7 +412,7 @@
             }
             
             .hero h2 {
-                font-size: 2.2rem;
+                font-size: 2.3rem;
             }
         }
         
@@ -343,10 +423,11 @@
                 top: 100%;
                 left: 0;
                 width: 100%;
-                background-color: white;
+                background-color: var(--white);
                 flex-direction: column;
-                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
-                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                text-align: center;
             }
             
             nav ul.active {
@@ -354,7 +435,7 @@
             }
             
             nav ul li {
-                margin: 10px 0;
+                margin: 12px 0;
             }
             
             .mobile-menu-btn {
@@ -362,11 +443,15 @@
             }
             
             .hero {
-                padding: 70px 0;
+                padding: 150px 0 80px;
             }
             
             .hero h2 {
-                font-size: 1.8rem;
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
             }
             
             section {
@@ -380,18 +465,22 @@
             }
             
             .hero h2 {
-                font-size: 1.6rem;
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header & Navigation -->
+    <!-- Header -->
     <header>
         <div class="container header-container">
             <div class="logo">
-                <div class="logo-img">
-                    <i class="fas fa-university" style="font-size: 2.5rem; color: var(--university-blue);"></i>
+                <div class="logo-icon">
+                    <i class="fas fa-handshake-medical"></i>
                 </div>
                 <div class="logo-text">
                     <h1>CBES Office</h1>
@@ -418,9 +507,9 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="container">
-            <h2>Community-Based Education & Service Coordination Office</h2>
-            <p>Bridging the gap between academic excellence and community needs through student-led education initiatives and faculty-provided healthcare services.</p>
-            <a href="#about" class="btn">Learn More</a>
+            <h2>Community-Based Education & Service Coordination</h2>
+            <p>Bridging academia and community through student-led education initiatives and faculty-provided healthcare services at Madda Walabu University's College of Medicine & Health Sciences.</p>
+            <a href="#about" class="btn">Explore Our Work</a>
         </div>
     </section>
 
@@ -429,7 +518,7 @@
         <div class="container">
             <div class="section-title">
                 <h2>About Our Office</h2>
-                <p>The Community-Based Education and Service Coordinating Office at Madda Walabu University serves as a vital link between the College of Medicine & Health Sciences and the surrounding communities.</p>
+                <p>The Community-Based Education and Service Coordinating Office serves as a vital bridge between the University and local communities, facilitating mutual learning and service.</p>
             </div>
             
             <div class="about-content">
@@ -438,26 +527,27 @@
                     <p>We aim to create sustainable community development through integrated education and healthcare services. Our office coordinates community-based education for health science students while organizing healthcare services provided by faculty members.</p>
                     <p>By connecting classroom learning with real-world community needs, we prepare future healthcare professionals while addressing pressing health issues in our region.</p>
                     <p>Our dual approach ensures that students gain practical experience while communities receive essential health services from experienced faculty practitioners.</p>
+                    <a href="#contact" class="btn">Get In Touch</a>
                 </div>
                 <div class="about-img">
-                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3" alt="Community Health Education">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Community Health Education">
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Student Programs Section -->
-    <section id="programs" style="background-color: var(--light);">
+    <section id="programs" class="programs">
         <div class="container">
             <div class="section-title">
                 <h2>Community-Based Education for Students</h2>
-                <p>Our student programs provide hands-on community health experience while addressing local needs.</p>
+                <p>Our student programs provide hands-on community health experience while addressing local needs through structured learning opportunities.</p>
             </div>
             
             <div class="programs-grid">
                 <div class="program-card">
                     <div class="card-icon">
-                        <i class="fas fa-user-graduate"></i>
+                        <i class="fas fa-user-md"></i>
                     </div>
                     <div class="card-content">
                         <h3>Rural Health Practicum</h3>
@@ -467,7 +557,7 @@
                 
                 <div class="program-card">
                     <div class="card-icon">
-                        <i class="fas fa-hand-holding-heart"></i>
+                        <i class="fas fa-chalkboard-teacher"></i>
                     </div>
                     <div class="card-content">
                         <h3>Community Health Education</h3>
@@ -477,7 +567,7 @@
                 
                 <div class="program-card">
                     <div class="card-icon">
-                        <i class="fas fa-clipboard-list"></i>
+                        <i class="fas fa-clipboard-check"></i>
                     </div>
                     <div class="card-content">
                         <h3>Health Needs Assessment</h3>
@@ -493,13 +583,13 @@
         <div class="container">
             <div class="section-title">
                 <h2>Faculty-Led Community Services</h2>
-                <p>Our faculty members provide specialized healthcare services to communities through various outreach programs.</p>
+                <p>Our faculty members provide specialized healthcare services to communities through various outreach programs and partnerships.</p>
             </div>
             
             <div class="services-grid">
                 <div class="service-card">
                     <div class="card-icon">
-                        <i class="fas fa-stethoscope"></i>
+                        <i class="fas fa-hospital-user"></i>
                     </div>
                     <div class="card-content">
                         <h3>Specialty Medical Camps</h3>
@@ -509,7 +599,7 @@
                 
                 <div class="service-card">
                     <div class="card-icon">
-                        <i class="fas fa-baby"></i>
+                        <i class="fas fa-female"></i>
                     </div>
                     <div class="card-content">
                         <h3>Maternal & Child Health</h3>
@@ -519,7 +609,7 @@
                 
                 <div class="service-card">
                     <div class="card-icon">
-                        <i class="fas fa-brain"></i>
+                        <i class="fas fa-heartbeat"></i>
                     </div>
                     <div class="card-content">
                         <h3>Chronic Disease Management</h3>
@@ -554,21 +644,58 @@
         </div>
     </section>
 
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Our Office</h2>
+                <p>Get in touch with us to learn more about our programs, services, or partnership opportunities.</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Community-Based Education & Service Office</h3>
+                    <p>The CBES Office coordinates all community engagement activities between Madda Walabu University's College of Medicine & Health Sciences and surrounding communities.</p>
+                    
+                    <div class="contact-details">
+                        <p><i class="fas fa-map-marker-alt"></i> College of Medicine & Health Sciences, Madda Walabu University, Ethiopia</p>
+                        <p><i class="fas fa-phone"></i> +251 (0)XX XXX XXXX</p>
+                        <p><i class="fas fa-envelope"></i> cbes-office@mwu.edu.et</p>
+                        <p><i class="fas fa-clock"></i> Monday - Friday: 8:30 AM - 5:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div style="margin-bottom: 20px;">
+                            <input type="text" placeholder="Your Name" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;">
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <input type="email" placeholder="Your Email" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;">
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <textarea placeholder="Your Message" rows="5" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 1rem;"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Footer -->
-    <footer id="contact">
+    <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> College of Medicine & Health Sciences<br>Madda Walabu University, Ethiopia</p>
-                    <p><i class="fas fa-phone"></i> +251 XX XXX XXXX</p>
-                    <p><i class="fas fa-envelope"></i> cbes-office@mwu.edu.et</p>
-                    
+                    <h3>CBES Office</h3>
+                    <p>Community-Based Education & Service Coordinating Office, College of Medicine & Health Sciences, Madda Walabu University.</p>
                     <div class="social-icons">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
                         <a href="#"><i class="fab fa-twitter"></i></a>
                         <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
                 
@@ -579,7 +706,7 @@
                         <li><a href="#about">About Us</a></li>
                         <li><a href="#programs">Student Programs</a></li>
                         <li><a href="#services">Faculty Services</a></li>
-                        <li><a href="#">Partnership Opportunities</a></li>
+                        <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
                 
@@ -588,9 +715,9 @@
                     <ul>
                         <li><a href="#">Ministry of Health</a></li>
                         <li><a href="#">Regional Health Bureau</a></li>
-                        <li><a href="#">Local Government Offices</a></li>
-                        <li><a href="#">International Health Organizations</a></li>
-                        <li><a href="#">Community-Based Organizations</a></li>
+                        <li><a href="#">Local Government</a></li>
+                        <li><a href="#">WHO Ethiopia</a></li>
+                        <li><a href="#">Community Organizations</a></li>
                     </ul>
                 </div>
             </div>
@@ -602,7 +729,7 @@
     </footer>
 
     <script>
-        // Mobile menu toggle
+        // Mobile menu functionality
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navMenu = document.getElementById('navMenu');
         
@@ -632,13 +759,77 @@
                 
                 const targetElement = document.querySelector(targetId);
                 if(targetElement) {
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    
+                    // Smooth scroll to target
                     window.scrollTo({
-                        top: targetElement.offsetTop - 80,
+                        top: targetElement.offsetTop - 100,
                         behavior: 'smooth'
                     });
                 }
             });
         });
+        
+        // Simple form submission handler
+        const contactForm = document.getElementById('contactForm');
+        if(contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = this.querySelector('input[type="text"]').value;
+                const email = this.querySelector('input[type="email"]').value;
+                const message = this.querySelector('textarea').value;
+                
+                // Simple validation
+                if(name && email && message) {
+                    // In a real implementation, you would send this data to a server
+                    alert(`Thank you ${name}! Your message has been received. We will contact you at ${email} soon.`);
+                    this.reset();
+                } else {
+                    alert('Please fill in all fields.');
+                }
+            });
+        }
+        
+        // Add active class to nav links on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 150;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if(scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    document.querySelector(`nav ul li a[href="#${sectionId}"]`)?.classList.add('active');
+                } else {
+                    document.querySelector(`nav ul li a[href="#${sectionId}"]`)?.classList.remove('active');
+                }
+            });
+        });
+        
+        // Add active class styling to nav links
+        const style = document.createElement('style');
+        style.textContent = `
+            nav ul li a.active {
+                color: var(--primary-blue) !important;
+                position: relative;
+            }
+            nav ul li a.active::after {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 2px;
+                background-color: var(--accent-gold);
+                bottom: -5px;
+                left: 0;
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
